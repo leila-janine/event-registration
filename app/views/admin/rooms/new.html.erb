@@ -1,0 +1,35 @@
+<div class="container mt-4">
+  <h1>Add New Room</h1>
+  
+  <div class="card p-4">
+    <%= form_with model: [:admin, @room], local: true do |f| %>
+      
+      <% if @room.errors.any? %>
+        <div class="alert alert-danger">
+          <h4><%= pluralize(@room.errors.count, "error") %> prohibited this room from being saved:</h4>
+          <ul>
+            <% @room.errors.full_messages.each do |msg| %>
+              <li><%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="mb-3">
+        <%= f.label :name, "Room Name", class: "form-label" %>
+        <%= f.text_field :name, class: "form-control", placeholder: "e.g., Conference Room A", required: true %>
+      </div>
+
+      <div class="mb-3">
+        <%= f.label :capacity, "Capacity", class: "form-label" %>
+        <%= f.number_field :capacity, class: "form-control", required: true %>
+      </div>
+
+      <div class="mt-4">
+        <%= f.submit "Create Room", class: "btn btn-primary" %>
+        <%= link_to "Cancel", admin_rooms_path, class: "btn btn-secondary" %>
+      </div>
+
+    <% end %>
+  </div>
+</div>

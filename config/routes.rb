@@ -26,7 +26,7 @@ Rails.application.routes.draw do
       end
     end
 
-    resources :rooms, only: [ :index ]
+    resources :rooms
   end
 
   get "up" => "rails/health#show", as: :rails_health_check
