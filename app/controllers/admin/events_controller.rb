@@ -3,7 +3,7 @@ module Admin
     before_action :require_admin
 
     def index
-      @events = Event.includes(:user, :room, :registrations).order(date: :desc, time: :desc)
+      @events = Event.includes(:user, :room, :registrations).order(date: :desc, start_time: :desc)
       
       if params[:search].present?
         @events = @events.where("name ILIKE ? OR venue ILIKE ?", "%#{params[:search]}%", "%#{params[:search]}%")

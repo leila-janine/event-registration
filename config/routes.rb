@@ -19,9 +19,9 @@ Rails.application.routes.draw do
       end
     end
     
-    resources :registrations, only: [:index] do
+    resources :registrations do
       collection do
-        delete :destroy_multiple
+        delete :destroy_multiple # Changed from bulk_delete to match controller
         get :export
       end
     end

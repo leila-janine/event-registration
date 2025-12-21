@@ -15,7 +15,8 @@
             <tr>
               <th>Name</th>
               <th>Date</th>
-              <th>Time</th>
+              <th>Start Time</th>
+              <th>End Time</th>
               <th>Location</th>
               <th>Room</th>
               <th>Capacity</th>
@@ -23,15 +24,16 @@
               <% if current_user.admin? %>
                 <th>Created By</th>
               <% end %>
-              <th class="text-end">Actions</th>
+              <th class="text-end" style="min-width: 200px;">Actions</th>
             </tr>
           </thead>
           <tbody>
             <% @upcoming_events.each do |event| %>
               <tr>
                 <td><%= link_to event.name, event_path(event) %></td>
-                <td><%= event.date.strftime('%B %d, %Y') %></td>
-                <td><%= event.time.strftime('%I:%M %p') %></td>
+                <td><%= event.date.strftime('%b %d, %Y') %></td>
+                <td><%= event.start_time.strftime('%I:%M %p') %></td>
+                <td><%= event.end_time.strftime('%I:%M %p') %></td>
                 <td><%= event.venue %></td>
                 <td><%= event.room.name %></td>
                 <td><%= event.capacity %></td>
@@ -77,19 +79,21 @@
             <tr>
               <th>Name</th>
               <th>Date</th>
-              <th>Time</th>
+              <th>Start Time</th>
+              <th>End Time</th>
               <th>Location</th>
               <th>Room</th>
               <th>Registered</th>
-              <th class="text-end">Actions</th>
+              <th class="text-end" style="min-width: 200px;">Actions</th>
             </tr>
           </thead>
           <tbody>
             <% @past_events.each do |event| %>
               <tr>
                 <td><%= link_to event.name, event_path(event) %></td>
-                <td><%= event.date.strftime('%B %d, %Y') %></td>
-                <td><%= event.time.strftime('%I:%M %p') %></td>
+                <td><%= event.date.strftime('%b %d, %Y') %></td>
+                <td><%= event.start_time.strftime('%I:%M %p') %></td>
+                <td><%= event.end_time.strftime('%I:%M %p') %></td>
                 <td><%= event.venue %></td>
                 <td><%= event.room.name %></td>
                 <td><%= event.registrations.count %> / <%= event.capacity %></td>

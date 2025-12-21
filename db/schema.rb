@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_12_21_021550) do
+ActiveRecord::Schema[8.1].define(version: 2025_12_21_070339) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -19,13 +19,14 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_21_021550) do
     t.datetime "created_at", null: false
     t.date "date", null: false
     t.text "description"
+    t.time "end_time", null: false
     t.string "name", null: false
     t.bigint "room_id", null: false
-    t.time "time", null: false
+    t.time "start_time", null: false
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
     t.string "venue", null: false
-    t.index ["room_id", "date", "time"], name: "index_events_on_room_id_and_date_and_time", unique: true
+    t.index ["room_id", "date"], name: "index_events_on_room_and_date"
     t.index ["room_id"], name: "index_events_on_room_id"
     t.index ["user_id"], name: "index_events_on_user_id"
   end

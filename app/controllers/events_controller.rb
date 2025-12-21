@@ -65,6 +65,6 @@ class EventsController < ApplicationController
   end
 
   def event_params
-    params.require(:event).permit(:name, :description, :date, :time, :capacity, :venue, :room_id)
+    params.require(:event).permit(:name, :description, :date, :start_time, :end_time, :capacity, :venue, :room_id)
   end
 end

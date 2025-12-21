@@ -61,7 +61,7 @@
                   <th>Date</th>
                   <th>Room</th>
                   <th>Created By</th>
-                  <th>Registrations</th>
+                  <th class="text-center">Registrations</th>
                 </tr>
               </thead>
               <tbody>
@@ -71,7 +71,7 @@
                     <td><%= event.date.strftime('%b %d, %Y') %></td>
                     <td><%= event.room.name %></td>
                     <td><%= event.user.full_name %></td>
-                    <td><%= event.registrations.count %> / <%= event.capacity %></td>
+                    <td class="text-center"><%= event.registrations.count %> / <%= event.capacity %></td>
                   </tr>
                 <% end %>
               </tbody>

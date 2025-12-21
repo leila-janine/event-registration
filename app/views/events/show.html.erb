@@ -16,8 +16,10 @@
         <div class="row mb-3">
           <div class="col-md-6">
             <p><strong>Date:</strong> <%= @event.date.strftime('%B %d, %Y') %></p>
-            <p><strong>Time:</strong> <%= @event.time.strftime('%I:%M %p') %></p>
-            <p><strong>Location:</strong> <%= @event.venue %></p>
+<p>
+  <strong>Time:</strong> 
+  <%= @event.start_time.strftime('%I:%M %p') %> - <%= @event.end_time.strftime('%I:%M %p') %>
+</p>
           </div>
           <div class="col-md-6">
             <p><strong>Room:</strong> <%= @event.room.name %></p>
