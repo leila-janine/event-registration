@@ -1,17 +1,17 @@
 module Admin
   class RoomsController < ApplicationController
     before_action :require_admin
+    # ADDED: Find the room before destroying it
+    before_action :set_room, only: [:destroy]
 
     def index
       @rooms = Room.all.order(:name)
     end
 
-    # 1. Action to show the "New Room" form
     def new
       @room = Room.new
     end
 
-    # 2. Action to save the room to the database
     def create
       @room = Room.new(room_params)
 
@@ -22,9 +22,23 @@ module Admin
       end
     end
 
+    # ADDED: Destroy Action
+    def destroy
+      if @room.events.any?
+        redirect_to admin_rooms_path, alert: "Cannot delete room because it has scheduled events."
+      else
+        @room.destroy
+        redirect_to admin_rooms_path, notice: "Room deleted successfully."
+      end
+    end
+
     private
 
-    # Define what fields are allowed to be saved
+    # ADDED: Helper to find the room
+    def set_room
+      @room = Room.find(params[:id])
+    end
+
     def room_params
       params.require(:room).permit(:name, :capacity)
     end
