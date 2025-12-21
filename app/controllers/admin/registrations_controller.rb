@@ -6,7 +6,6 @@ module Admin
 
     def index
       @registrations = Registration.includes(:event).order(created_at: :desc)
-
       if params[:search].present?
         @registrations = @registrations.where(
           "first_name ILIKE ? OR last_name ILIKE ? OR email ILIKE ?",
