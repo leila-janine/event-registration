@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>TJT Events</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      :root {
+        --primary-color: #CC785C;
+        --primary-dark: #A15840;
+        --secondary-color: #E69478;
+        --accent-color: #F4C3B0;
+        --text-dark: #2C1810;
+        --bg-light: #FDF8F5;
+      }
+
+      body {
+        background-color: var(--bg-light);
+        color: var(--text-dark);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      }
+
+      .navbar {
+        background-color: white;
+        border-bottom: 2px solid var(--accent-color);
+      }
+
+      .navbar-brand {
+        color: var(--primary-color);
+        font-weight: 600;
+        font-size: 1.5rem;
+      }
+
+      .btn-primary {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--primary-dark);
+        border-color: var(--primary-dark);
+      }
+
+      .btn-outline-primary {
+        color: var(--primary-color);
+        border-color: var(--primary-color);
+      }
+
+      .btn-outline-primary:hover {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+        color: white;
+      }
+
+      .card {
+        border: 1px solid var(--accent-color);
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      }
+
+      .card-header {
+        background-color: white;
+        border-bottom: 2px solid var(--accent-color);
+        font-weight: 600;
+        color: var(--primary-color);
+      }
+
+      .alert-success {
+        background-color: #d4edda;
+        border-color: #c3e6cb;
+        color: #155724;
+      }
+
+      .alert-danger {
+        background-color: #f8d7da;
+        border-color: #f5c6cb;
+        color: #721c24;
+      }
+
+      .alert-danger h5,
+      .alert-danger h6 {
+        margin-bottom: 0.5rem;
+      }
+
+      .alert-danger div,
+      .alert-danger ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .alert-danger li {
+        margin-left: 0;
+        padding-left: 0;
+      }
+
+      .table {
+        background-color: white;
+      }
+
+      .table th {
+        background-color: var(--accent-color);
+        color: var(--text-dark);
+        font-weight: 600;
+        border: none;
+      }
+
+      .form-label {
+        font-weight: 500;
+        color: var(--text-dark);
+      }
+
+      .form-control:focus,
+      .form-select:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 0.2rem rgba(204, 120, 92, 0.25);
+      }
+
+      .badge {
+        font-weight: 500;
+      }
+
+      .badge.bg-primary {
+        background-color: var(--primary-color);
+      }
+
+      .badge.bg-secondary {
+        background-color: var(--secondary-color);
+      }
+
+      a {
+        color: var(--primary-color);
+        text-decoration: none;
+      }
+
+      a:hover {
+        color: var(--primary-dark);
+      }
+
+      .align-middle {
+        vertical-align: middle !important;
+      }
+    </style>
+  </head>
+
+  <body>
+    <%= render 'layouts/navbar' %>
+    
+    <main class="container my-4">
+      <%= render 'layouts/flash_messages' %>
+      <%= yield %>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

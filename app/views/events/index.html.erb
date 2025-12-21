@@ -1,0 +1,115 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Events</h1>
+  <%= link_to "Create Event", new_event_path, class: "btn btn-primary" %>
+</div>
+
+<div class="card mb-4">
+  <div class="card-header">
+    <h5 class="mb-0">Upcoming Events</h5>
+  </div>
+  <div class="card-body">
+    <% if @upcoming_events.any? %>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Location</th>
+              <th>Room</th>
+              <th>Capacity</th>
+              <th>Registered</th>
+              <% if current_user.admin? %>
+                <th>Created By</th>
+              <% end %>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @upcoming_events.each do |event| %>
+              <tr>
+                <td><%= link_to event.name, event_path(event) %></td>
+                <td><%= event.date.strftime('%B %d, %Y') %></td>
+                <td><%= event.time.strftime('%I:%M %p') %></td>
+                <td><%= event.venue %></td>
+                <td><%= event.room.name %></td>
+                <td><%= event.capacity %></td>
+                <td>
+                  <span class="badge <%= event.full? ? 'bg-danger' : 'bg-success' %>">
+                    <%= event.registrations.count %> / <%= event.capacity %>
+                  </span>
+                </td>
+                <% if current_user.admin? %>
+                  <td><%= event.user.full_name %></td>
+                <% end %>
+                <td class="text-end">
+                  <div class="d-flex gap-2 justify-content-end">
+                    <%= link_to "View", event_path(event), class: "btn btn-sm btn-outline-primary" %>
+                    <% if current_user.admin? || event.user == current_user %>
+                      <%= link_to "Edit", edit_event_path(event), class: "btn btn-sm btn-outline-secondary" %>
+                      <%= button_to "Delete", event_path(event), method: :delete, 
+                          data: { turbo_confirm: "Are you sure?" }, 
+                          class: "btn btn-sm btn-outline-danger" %>
+                    <% end %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p class="text-muted mb-0">No upcoming events.</p>
+    <% end %>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h5 class="mb-0">Past Events</h5>
+  </div>
+  <div class="card-body">
+    <% if @past_events.any? %>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Location</th>
+              <th>Room</th>
+              <th>Registered</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @past_events.each do |event| %>
+              <tr>
+                <td><%= link_to event.name, event_path(event) %></td>
+                <td><%= event.date.strftime('%B %d, %Y') %></td>
+                <td><%= event.time.strftime('%I:%M %p') %></td>
+                <td><%= event.venue %></td>
+                <td><%= event.room.name %></td>
+                <td><%= event.registrations.count %> / <%= event.capacity %></td>
+                <td class="text-end">
+                  <div class="d-flex gap-2 justify-content-end">
+                    <%= link_to "View", event_path(event), class: "btn btn-sm btn-outline-primary" %>
+                    <% if current_user.admin? || event.user == current_user %>
+                      <%= button_to "Delete", event_path(event), method: :delete, 
+                          data: { turbo_confirm: "Are you sure?" }, 
+                          class: "btn btn-sm btn-outline-danger" %>
+                    <% end %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p class="text-muted mb-0">No past events.</p>
+    <% end %>
+  </div>
+</div>

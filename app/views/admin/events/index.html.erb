@@ -1,0 +1,103 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Manage All Events</h1>
+  <div class="d-flex gap-2">
+    <%= link_to "Create Event", new_event_path, class: "btn btn-primary" %>
+    <%= link_to "Back to Dashboard", admin_dashboard_path, class: "btn btn-outline-secondary" %>
+  </div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <%= form_with url: admin_events_path, method: :get, local: true, class: "row g-3" do |f| %>
+      <div class="col-md-4">
+        <%= f.text_field :search, placeholder: "Search by name or location", 
+            value: params[:search], class: "form-control" %>
+      </div>
+      <div class="col-md-3">
+        <%= f.date_field :date, value: params[:date], class: "form-control" %>
+      </div>
+      <div class="col-auto">
+        <%= f.submit "Search", class: "btn btn-primary" %>
+      </div>
+      <div class="col-auto">
+        <%= link_to "Clear", admin_events_path, class: "btn btn-outline-secondary" %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<%= form_with url: destroy_multiple_admin_events_path, method: :delete, id: "bulk-delete-form", data: { turbo_confirm: "Are you sure you want to delete selected events?" } do %>
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">All Events (<%= @events.count %>)</h5>
+      <%= button_tag "Delete Selected", type: "submit", class: "btn btn-sm btn-danger" %>
+    </div>
+    <div class="card-body">
+      <% if @events.any? %>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead>
+              <tr>
+                <th style="width: 40px;">
+                  <input type="checkbox" id="select-all" class="form-check-input">
+                </th>
+                <th>Name</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Room</th>
+                <th>Location</th>
+                <th>Capacity</th>
+                <th>Registered</th>
+                <th>Created By</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @events.each do |event| %>
+                <tr>
+                  <td>
+                    <input type="checkbox" name="event_ids[]" value="<%= event.id %>" class="form-check-input event-checkbox">
+                  </td>
+                  <td><%= link_to event.name, event_path(event) %></td>
+                  <td><%= event.date.strftime('%b %d, %Y') %></td>
+                  <td><%= event.time.strftime('%I:%M %p') %></td>
+                  <td><%= event.room.name %></td>
+                  <td><%= event.venue %></td>
+                  <td><%= event.capacity %></td>
+                  <td><%= event.registrations.count %></td>
+                  <td><%= event.user.full_name %></td>
+                  <td class="text-end">
+                    <div class="d-flex gap-2 justify-content-end">
+                      <%= link_to "View", event_path(event), class: "btn btn-sm btn-outline-primary" %>
+                      <%= link_to "Edit", edit_event_path(event), class: "btn btn-sm btn-outline-secondary" %>
+                      <%= button_to "Delete", event_path(event), method: :delete,
+                          data: { turbo_confirm: "Are you sure?" },
+                          class: "btn btn-sm btn-outline-danger" %>
+                    </div>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <p class="text-muted mb-0">No events found.</p>
+      <% end %>
+    </div>
+  </div>
+<% end %>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const selectAll = document.getElementById('select-all');
+    const checkboxes = document.querySelectorAll('.event-checkbox');
+
+    if (selectAll) {
+      selectAll.addEventListener('change', function() {
+        checkboxes.forEach(checkbox => {
+          checkbox.checked = selectAll.checked;
+        });
+      });
+    }
+  });
+</script>

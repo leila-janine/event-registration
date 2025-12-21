@@ -1,0 +1,32 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Rooms</h1>
+  <%= link_to "Back to Dashboard", admin_dashboard_path, class: "btn btn-outline-secondary" %>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h5 class="mb-0">Available Rooms (<%= @rooms.count %>)</h5>
+  </div>
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th>Room Name</th>
+            <th>Capacity</th>
+            <th>Total Events</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @rooms.each do |room| %>
+            <tr>
+              <td><%= room.name %></td>
+              <td><%= room.capacity %></td>
+              <td><%= room.events.count %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
