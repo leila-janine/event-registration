@@ -1,4 +1,4 @@
-require 'csv'
+require "csv"
 
 module Admin
   class RegistrationsController < ApplicationController
@@ -6,7 +6,7 @@ module Admin
 
     def index
       @registrations = Registration.includes(:event).order(created_at: :desc)
-      
+
       if params[:search].present?
         @registrations = @registrations.where(
           "first_name ILIKE ? OR last_name ILIKE ? OR email ILIKE ?",
@@ -28,7 +28,7 @@ module Admin
     # 2. CREATE ACTION (This was failing because registration_params was missing)
     def create
       @registration = Registration.new(registration_params)
-      
+
       if @registration.save
         redirect_to admin_registrations_path, notice: "Registration created successfully."
       else
@@ -39,7 +39,7 @@ module Admin
 
     def destroy_multiple
       registration_ids = params[:registration_ids] || []
-      
+
       if registration_ids.any?
         Registration.where(id: registration_ids).destroy_all
         redirect_to admin_registrations_path, notice: "#{registration_ids.count} registration(s) deleted successfully."
@@ -49,19 +49,19 @@ module Admin
     end
 
     def export
-      require 'csv'
-      
+      require "csv"
+
       @registrations = Registration.includes(:event).order(:created_at)
-      
+
       if params[:event_id].present?
         @registrations = @registrations.where(event_id: params[:event_id])
       end
 
       respond_to do |format|
         format.csv do
-          send_data generate_csv(@registrations), 
+          send_data generate_csv(@registrations),
                     filename: "registrations-#{Date.today}.csv",
-                    type: 'text/csv'
+                    type: "text/csv"
         end
       end
     end
@@ -74,11 +74,11 @@ module Admin
     end
 
     def generate_csv(registrations)
-      require 'csv'
-      
+      require "csv"
+
       CSV.generate(headers: true) do |csv|
-        csv << ['First Name', 'Last Name', 'Email', 'Phone', 'Age', 'Event', 'Date', 'Start Time', 'End Time']
-        
+        csv << [ "First Name", "Last Name", "Email", "Phone", "Age", "Event", "Date", "Start Time", "End Time" ]
+
         registrations.each do |registration|
           csv << [
             registration.first_name,
@@ -88,8 +88,8 @@ module Admin
             registration.age,
             registration.event.name,
             registration.event.date,
-            registration.event.start_time.strftime('%I:%M %p'),
-            registration.event.end_time.strftime('%I:%M %p')
+            registration.event.start_time.strftime("%I:%M %p"),
+            registration.event.end_time.strftime("%I:%M %p")
           ]
         end
       end

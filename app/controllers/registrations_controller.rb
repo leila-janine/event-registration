@@ -1,16 +1,16 @@
 class RegistrationsController < ApplicationController
   before_action :set_event
-  before_action :set_registration, only: [:edit, :update, :destroy]
-  before_action :authorize_registration, only: [:edit, :update, :destroy]
+  before_action :set_registration, only: [ :edit, :update, :destroy ]
+  before_action :authorize_registration, only: [ :edit, :update, :destroy ]
 
   def create
     @registration = @event.registrations.build(registration_params)
-    
+
     if @registration.save
       redirect_to @event, notice: "Registration was successfully created."
     else
       @registrations = @event.registrations.order(:created_at)
-      render 'events/show', status: :unprocessable_entity
+      render "events/show", status: :unprocessable_entity
     end
   end
 

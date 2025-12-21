@@ -11,6 +11,6 @@ class CreateRegistrations < ActiveRecord::Migration[7.1]
       t.timestamps
     end
 
-    add_index :registrations, [:event_id, :email], unique: true
+    add_index :registrations, [ :event_id, :email ], unique: true
   end
 end

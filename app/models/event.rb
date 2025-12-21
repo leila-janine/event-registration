@@ -54,10 +54,10 @@ class Event < ApplicationRecord
     return unless room_id.present? && date.present? && start_time.present? && end_time.present?
 
     exclude_id = persisted? ? id : nil
-    
+
     conflicting_events = Event.where(room_id: room_id, date: date)
     conflicting_events = conflicting_events.where.not(id: exclude_id) if exclude_id
-    
+
     conflicting_events.each do |event|
       # Check if times overlap
       if times_overlap?(start_time, end_time, event.start_time, event.end_time)
@@ -73,7 +73,7 @@ class Event < ApplicationRecord
     end1_mins = time_to_minutes(end1)
     start2_mins = time_to_minutes(start2)
     end2_mins = time_to_minutes(end2)
-    
+
     # Check if time ranges overlap
     start1_mins < end2_mins && end1_mins > start2_mins
   end

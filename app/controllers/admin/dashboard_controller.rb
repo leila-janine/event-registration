@@ -9,7 +9,7 @@ module Admin
       @total_registrations = Registration.count
       @total_users = User.count
       @total_rooms = Room.count
-      
+
       @recent_events = Event.order(created_at: :desc).limit(5).includes(:user, :room)
       @recent_registrations = Registration.order(created_at: :desc).limit(10).includes(:event)
     end

@@ -13,6 +13,6 @@ class CreateEvents < ActiveRecord::Migration[7.1]
       t.timestamps
     end
 
-    add_index :events, [:room_id, :date, :time], unique: true
+    add_index :events, [ :room_id, :date, :time ], unique: true
   end
 end

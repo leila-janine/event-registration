@@ -1,11 +1,11 @@
 class Users::RegistrationsController < Devise::RegistrationsController
-  before_action :configure_sign_up_params, only: [:create]
+  before_action :configure_sign_up_params, only: [ :create ]
 
   def create
     build_resource(sign_up_params)
 
     # Set default role to user
-    resource.role = :user unless params[:user][:role] == 'admin'
+    resource.role = :user unless params[:user][:role] == "admin"
 
     resource.save
     yield resource if block_given?
@@ -29,6 +29,6 @@ class Users::RegistrationsController < Devise::RegistrationsController
   protected
 
   def configure_sign_up_params
-    devise_parameter_sanitizer.permit(:sign_up, keys: [:first_name, :last_name, :role])
+    devise_parameter_sanitizer.permit(:sign_up, keys: [ :first_name, :last_name, :role ])
   end
 end

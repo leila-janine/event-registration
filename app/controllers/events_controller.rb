@@ -1,7 +1,7 @@
 class EventsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_event, only: [:show, :edit, :update, :destroy]
-  before_action :authorize_event, only: [:edit, :update, :destroy]
+  before_action :set_event, only: [ :show, :edit, :update, :destroy ]
+  before_action :authorize_event, only: [ :edit, :update, :destroy ]
 
   def index
     if current_user.admin?
@@ -25,7 +25,7 @@ class EventsController < ApplicationController
 
   def create
     @event = current_user.events.build(event_params)
-    
+
     if @event.save
       redirect_to @event, notice: "Event was successfully created."
     else

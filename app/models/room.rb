@@ -7,7 +7,7 @@ class Room < ApplicationRecord
   def available_on?(date, start_time, end_time, exclude_event_id = nil)
     query = events.where(date: date)
     query = query.where.not(id: exclude_event_id) if exclude_event_id
-    
+
     query.none? do |event|
       times_overlap?(start_time, end_time, event.start_time, event.end_time)
     end
@@ -20,7 +20,7 @@ class Room < ApplicationRecord
     end1_mins = time_to_minutes(end1)
     start2_mins = time_to_minutes(start2)
     end2_mins = time_to_minutes(end2)
-    
+
     start1_mins < end2_mins && end1_mins > start2_mins
   end
 
