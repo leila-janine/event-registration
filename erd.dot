@@ -64,7 +64,7 @@ m_User [label = <{<table border="0" align="center" cellspacing="0.5" cellpadding
 </table>
 }>];
   m_User -> m_Event [arrowhead = "normal", arrowtail = "none", weight = "4"];
-  m_User -> m_Registration [arrowhead = "normal", arrowtail = "none", weight = "1"];
+  m_User -> m_Registration [arrowhead = "normal", arrowtail = "none", weight = "2"];
   m_Room -> m_Event [arrowhead = "normal", arrowtail = "none", weight = "2"];
   m_Event -> m_Registration [arrowhead = "normal", arrowtail = "none", weight = "2"];
 }
