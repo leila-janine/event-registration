@@ -5,11 +5,17 @@ module Admin
     before_action :require_admin
 
     def index
-      @registrations = Registration.includes(:event).order(created_at: :desc)
+      # FIX: Added :user to includes to make the table load faster
+      @registrations = Registration.includes(:event, :user).order(created_at: :desc)
+
       if params[:search].present?
-        @registrations = @registrations.where(
-          "first_name ILIKE ? OR last_name ILIKE ? OR email ILIKE ?",
-          "%#{params[:search]}%", "%#{params[:search]}%", "%#{params[:search]}%"
+        term = "%#{params[:search].downcase}%"
+        
+        # Search in both Registration fields AND linked User fields
+        @registrations = @registrations.left_joins(:user).where(
+          "registrations.first_name ILIKE ? OR registrations.last_name ILIKE ? OR registrations.email ILIKE ? OR 
+           users.first_name ILIKE ? OR users.last_name ILIKE ? OR users.email ILIKE ?",
+          term, term, term, term, term, term
         )
       end
 
@@ -18,13 +24,11 @@ module Admin
       end
     end
 
-    # 1. NEW ACTION
     def new
       @registration = Registration.new
       @events = Event.order(:name)
     end
 
-    # 2. CREATE ACTION (This was failing because registration_params was missing)
     def create
       @registration = Registration.new(registration_params)
 
@@ -35,7 +39,15 @@ module Admin
         render :new, status: :unprocessable_entity
       end
     end
+    
+    # Delete Single
+    def destroy
+      @registration = Registration.find(params[:id])
+      @registration.destroy
+      redirect_to admin_registrations_path, notice: "Registration deleted."
+    end
 
+    # Bulk Delete
     def destroy_multiple
       registration_ids = params[:registration_ids] || []
 
@@ -65,9 +77,8 @@ module Admin
       end
     end
 
-    private # <--- EVERYTHING BELOW THIS LINE IS PRIVATE
+    private
 
-    # 3. THIS IS THE MISSING METHOD
     def registration_params
       params.require(:registration).permit(:first_name, :last_name, :email, :phone_number, :age, :event_id)
     end
