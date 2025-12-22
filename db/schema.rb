@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_12_21_070339) do
+ActiveRecord::Schema[8.1].define(version: 2025_12_22_013043) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -21,11 +21,13 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_21_070339) do
     t.text "description"
     t.time "end_time", null: false
     t.string "name", null: false
+    t.bigint "organizer_id"
     t.bigint "room_id", null: false
     t.time "start_time", null: false
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
     t.string "venue", null: false
+    t.index ["organizer_id"], name: "index_events_on_organizer_id"
     t.index ["room_id", "date"], name: "index_events_on_room_and_date"
     t.index ["room_id"], name: "index_events_on_room_id"
     t.index ["user_id"], name: "index_events_on_user_id"
@@ -69,5 +71,6 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_21_070339) do
 
   add_foreign_key "events", "rooms"
   add_foreign_key "events", "users"
+  add_foreign_key "events", "users", column: "organizer_id"
   add_foreign_key "registrations", "events"
 end

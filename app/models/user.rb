@@ -6,8 +6,9 @@ class User < ApplicationRecord
 
   enum :role, { user: 0, admin: 1 }, default: :user
 
-  has_many :events, dependent: :destroy
-
+  has_many :events # Events they created (if they are admin)
+  has_many :registrations
+  has_many :organized_events, class_name: "Event", foreign_key: "organizer_id"
   validates :first_name, :last_name, presence: true
   validates :email, presence: true, uniqueness: true
 

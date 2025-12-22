@@ -1,7 +1,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
   <h1>Manage All Events</h1>
   <div class="d-flex gap-2">
-    <%= link_to "Create Event", new_event_path, class: "btn btn-primary" %>
+    <%= link_to "Create Event", new_admin_event_path, class: "btn btn-primary" %>
     <%= link_to "Back to Dashboard", admin_dashboard_path, class: "btn btn-outline-secondary" %>
   </div>
 </div>
@@ -10,24 +10,18 @@
   <div class="card-body">
     <%= form_with url: admin_events_path, method: :get, local: true, class: "row g-3" do |f| %>
       <div class="col-md-4">
-        <%= f.text_field :search, placeholder: "Search by name or location", 
-            value: params[:search], class: "form-control" %>
-      </div>
-      <div class="col-md-3">
-        <%= f.date_field :date, value: params[:date], class: "form-control", placeholder: "Filter by date" %>
+        <%= f.text_field :search, placeholder: "Search...", value: params[:search], class: "form-control" %>
       </div>
       <div class="col-auto">
         <%= f.submit "Search", class: "btn btn-primary" %>
-      </div>
-      <div class="col-auto">
         <%= link_to "Clear", admin_events_path, class: "btn btn-outline-secondary" %>
       </div>
     <% end %>
   </div>
 </div>
 
-<div class="card">
-  <div class="card-header d-flex justify-content-between align-items-center">
+<div class="card shadow-sm">
+  <div class="card-header d-flex justify-content-between align-items-center bg-light">
     <h5 class="mb-0">All Events (<%= @events.count %>)</h5>
     <button type="button" id="bulk-delete-btn" class="btn btn-sm btn-danger">Delete Selected</button>
   </div>
@@ -35,46 +29,43 @@
     <% if @events.any? %>
       <div class="table-responsive">
         <table class="table table-hover align-middle">
-          <thead>
+          <thead class="table-light">
             <tr>
-              <th style="width: 50px;">
-                <input type="checkbox" id="select-all" class="form-check-input">
-              </th>
+              <th style="width: 50px;"><input type="checkbox" id="select-all" class="form-check-input"></th>
               <th>Name</th>
               <th>Date</th>
-              <th>Start Time</th>
-              <th>End Time</th>
               <th>Room</th>
-              <th>Location</th>
-              <th>Capacity</th>
+              <th>Organizer (Assigned)</th> <%# --- NEW HEADER --- %>
               <th>Registered</th>
-              <th>Created By</th>
-              <th class="text-end" style="min-width: 230px;">Actions</th>
+              <th class="text-end">Actions</th>
             </tr>
           </thead>
           <tbody>
             <% @events.each do |event| %>
               <tr>
-                <td>
-                  <input type="checkbox" value="<%= event.id %>" class="form-check-input event-checkbox">
-                </td>
-                <td><%= link_to event.name, event_path(event) %></td>
-                <td><%= event.date.strftime('%b %d, %Y') %></td>
-                <td><%= event.start_time.strftime('%I:%M %p') %></td>
-                <td><%= event.end_time.strftime('%I:%M %p') %></td>
+                <td><input type="checkbox" value="<%= event.id %>" class="form-check-input event-checkbox"></td>
+                <td class="fw-bold"><%= link_to event.name, event_path(event), class: "text-decoration-none text-dark" %></td>
+                <td><%= event.date.strftime('%b %d') %></td>
                 <td><%= event.room.name %></td>
-                <td><%= event.venue %></td>
-                <td><%= event.capacity %></td>
-                <td><%= event.registrations.count %></td>
-                <td><%= event.user.full_name %></td>
+                
+                <%# --- NEW COLUMN --- %>
+                <td>
+                  <% if event.organizer %>
+                    <span class="badge bg-info text-dark">
+                       <%= event.organizer.full_name %>
+                    </span>
+                  <% else %>
+                    <span class="text-muted text-small">Unassigned</span>
+                  <% end %>
+                </td>
+                
+                <td>
+                    <span class="badge bg-secondary"><%= event.registrations.count %> / <%= event.capacity %></span>
+                </td>
+
                 <td class="text-end">
-                  <div class="d-flex gap-2 justify-content-end">
-                    <%= link_to "View", event_path(event), class: "btn btn-sm btn-outline-primary" %>
-                    <%= link_to "Edit", edit_event_path(event), class: "btn btn-sm btn-outline-secondary" %>
-                    <%= button_to "Delete", event_path(event), method: :delete,
-                        data: { turbo_confirm: "Are you sure?" },
-                        class: "btn btn-sm btn-outline-danger" %>
-                  </div>
+                  <%= link_to "Edit", edit_admin_event_path(event), class: "btn btn-sm btn-outline-secondary" %>
+                  <%= button_to "Delete", admin_event_path(event), method: :delete, class: "btn btn-sm btn-outline-danger d-inline", data: { turbo_confirm: "Are you sure?" } %>
                 </td>
               </tr>
             <% end %>
@@ -82,7 +73,7 @@
         </table>
       </div>
     <% else %>
-      <p class="text-muted mb-0">No events found.</p>
+      <p class="text-center py-3">No events found.</p>
     <% end %>
   </div>
 </div>

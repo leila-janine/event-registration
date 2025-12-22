@@ -159,3 +159,50 @@
     </div>
   </div>
 </div>
+
+<div class="container mt-4">
+  <h1><%= @event.name %></h1>
+  <p class="lead"><%= @event.description %></p>
+  
+  <div class="row mb-4">
+    <div class="col-md-6">
+       <strong>Date:</strong> <%= @event.date.strftime("%B %d, %Y") %><br>
+       <strong>Time:</strong> <%= @event.start_time.strftime("%I:%M %p") %><br>
+       <strong>Location:</strong> <%= @event.location %><br>
+       <strong>Room:</strong> <%= @event.room.name %>
+    </div>
+  </div>
+
+  <%# --- ORGANIZER ONLY SECTION --- %>
+  <% if current_user && current_user == @event.organizer %>
+    <hr class="my-5">
+    <div class="card border-primary shadow">
+      <div class="card-header bg-primary text-white d-flex justify-content-between">
+        <h4 class="mb-0">Organizer Dashboard</h4>
+        <span>Total Attendees: <%= @event.registrations.count %></span>
+      </div>
+      <div class="card-body">
+        <h5>Registered Users List</h5>
+        <table class="table table-striped mt-3">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Registered At</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @event.registrations.each do |reg| %>
+              <tr>
+                <td><%= reg.user ? reg.user.full_name : "Guest" %></td>
+                <td><%= reg.user ? reg.user.email : "-" %></td>
+                <td><%= reg.created_at.strftime("%b %d, %I:%M %p") %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  <% end %>
+  <%# ------------------------------ %>
+</div>

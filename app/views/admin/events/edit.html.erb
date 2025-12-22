@@ -1,0 +1,63 @@
+<h1>Edit Event</h1>
+
+<div class="card shadow-sm p-4">
+  <%= form_with model: [:admin, @event], local: true do |f| %>
+    
+    <% if @event.errors.any? %>
+      <div class="alert alert-danger">
+        <h4>Errors prohibited this event from being saved:</h4>
+        <ul>
+          <% @event.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="mb-3">
+      <%= f.label :name, class: "form-label fw-bold" %>
+      <%= f.text_field :name, class: "form-control" %>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <%= f.label :date, class: "form-label fw-bold" %>
+        <%= f.date_field :date, class: "form-control" %>
+      </div>
+      <div class="col-md-3 mb-3">
+        <%= f.label :start_time, class: "form-label fw-bold" %>
+        <%= f.time_field :start_time, class: "form-control" %>
+      </div>
+      <div class="col-md-3 mb-3">
+        <%= f.label :end_time, class: "form-label fw-bold" %>
+        <%= f.time_field :end_time, class: "form-control" %>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :room_id, "Select Room", class: "form-label fw-bold" %>
+      <%= f.collection_select :room_id, @rooms, :id, :name, { prompt: "Choose a Room" }, { class: "form-select" } %>
+    </div>
+
+    <%# --- NEW: ORGANIZER DROPDOWN --- %>
+    <div class="mb-3 p-3 bg-light rounded border">
+      <%= f.label :organizer_id, "Assign Organizer (Optional)", class: "form-label fw-bold text-primary" %>
+      <%= f.collection_select :organizer_id, @users, :id, :full_name, 
+          { prompt: "Select a User to Organize" }, 
+          { class: "form-select" } %>
+      <div class="form-text">This user will be able to manage attendees for this event.</div>
+    </div>
+    <%# -------------------------------- %>
+
+    <div class="mb-3">
+      <%= f.label :capacity, class: "form-label fw-bold" %>
+      <%= f.number_field :capacity, class: "form-control" %>
+    </div>
+
+    <div class="mt-4">
+      <%= f.submit "Create Event", class: "btn btn-primary" %>
+      <%= link_to "Cancel", admin_events_path, class: "btn btn-secondary" %>
+    </div>
+
+  <% end %>
+</div>

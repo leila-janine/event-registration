@@ -1,6 +1,8 @@
 class Event < ApplicationRecord
-  belongs_to :user
   belongs_to :room
+  belongs_to :user # The creator (Admin)
+  # The assigned organizer (The User)
+  belongs_to :organizer, class_name: "User", optional: true
   has_many :registrations, dependent: :destroy
 
   validates :name, presence: true, length: { minimum: 3, maximum: 100 }
