@@ -18,20 +18,8 @@ Rails.application.configure do
   # Cache assets for far-future expiry since they are all digest stamped.
   config.public_file_server.headers = { "cache-control" => "public, max-age=#{1.year.to_i}" }
 
-  # Enable serving of images, stylesheets, and JavaScripts from an asset server.
-  # config.asset_host = "http://assets.example.com"
-
   # Store uploaded files on the local file system (see config/storage.yml for options).
   config.active_storage.service = :local
-
-  # Assume all access to the app is happening through a SSL-terminating reverse proxy.
-  # config.assume_ssl = true
-
-  # Force all access to the app over SSL, use Strict-Transport-Security, and use secure cookies.
-  # config.force_ssl = true
-
-  # Skip http-to-https redirect for the default health check endpoint.
-  # config.ssl_options = { redirect: { exclude: ->(request) { request.path == "/up" } } }
 
   # Log to STDOUT with the current request id as a default log tag.
   config.log_tags = [ :request_id ]
@@ -54,36 +42,33 @@ Rails.application.configure do
   config.solid_queue.connects_to = { database: { writing: :queue } }
 
   # ==========================================================================
-  # EMAIL CONFIGURATION (Updated for Render + Gmail)
+  # EMAIL CONFIGURATION (Updated for Render + Gmail Port 465)
   # ==========================================================================
   
-  # 1. Raise delivery errors so you can see if something goes wrong in the logs
   config.action_mailer.raise_delivery_errors = true
 
-  # 2. YOUR APP URL IS SET HERE:
   config.action_mailer.default_url_options = { 
     host: 'event-registration-zjot.onrender.com', 
     protocol: 'https' 
   }
 
-  # 3. Configure Gmail SMTP settings
   config.action_mailer.delivery_method = :smtp
   config.action_mailer.perform_deliveries = true
   
   config.action_mailer.smtp_settings = {
     address:              'smtp.gmail.com',
-    port:                 587,
+    port:                 465,                 # Secure port
     domain:               'gmail.com',
-    user_name:            'tjtevents9@gmail.com',   # Your email is now hardcoded here
-    password:             ENV['GMAIL_APP_PASSWORD'], # You must set this in Render!
+    user_name:            'tjtevents9@gmail.com',
+    password:             ENV['GMAIL_APP_PASSWORD'],
     authentication:       'plain',
+    tls:                  true,                # Forces SSL connection
     enable_starttls_auto: true
   }
 
   # ==========================================================================
 
-  # Enable locale fallbacks for I18n (makes lookups for any locale fall back to
-  # the I18n.default_locale when a translation cannot be found).
+  # Enable locale fallbacks for I18n
   config.i18n.fallbacks = true
 
   # Do not dump schema after migrations.
