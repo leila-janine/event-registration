@@ -3,14 +3,14 @@
 </div>
 
 <div class="card shadow-sm">
-  <div class="card-body">
+  <div class="card-body p-4">
     <%= form_with model: [:admin, @event], local: true do |f| %>
 
-      <%# --- ERROR MESSAGES --- %>
+      <%# --- Error Messages --- %>
       <% if @event.errors.any? %>
         <div class="alert alert-danger">
-          <h4>Errors prohibited this event from being saved:</h4>
-          <ul>
+          <h5 class="alert-heading">Please correct the following errors:</h5>
+          <ul class="mb-0">
             <% @event.errors.full_messages.each do |msg| %>
               <li><%= msg %></li>
             <% end %>
@@ -18,7 +18,7 @@
         </div>
       <% end %>
 
-      <%# --- STANDARD FIELDS --- %>
+      <%# --- Form Fields --- %>
       <div class="mb-3">
         <%= f.label :name, class: "form-label fw-bold" %>
         <%= f.text_field :name, class: "form-control", placeholder: "Enter event name" %>
@@ -46,24 +46,21 @@
       </div>
 
       <div class="mb-3">
-        <%= f.label :location, class: "form-label fw-bold" %>
-        <%= f.text_field :location, class: "form-control", placeholder: "Enter event location" %>
+        <%= f.label :venue, "Location", class: "form-label fw-bold" %>
+        <%= f.text_field :venue, class: "form-control", placeholder: "Enter event location" %>
       </div>
 
-      <%# --- NEW SECTION: ASSIGN ORGANIZER --- %>
-      <div class="mb-3 p-3 bg-light border rounded">
+      <%# --- MISSING PART: ASSIGN ORGANIZER --- %>
+      <div class="mb-4 p-3 bg-light border rounded">
         <%= f.label :organizer_id, "Assign Organizer (User Account)", class: "form-label fw-bold text-primary" %>
-        
-        <%# This Dropdown: Displays Email, Saves ID %>
         <%= f.collection_select :organizer_id, @users, :id, :email, 
-            { prompt: "Select a User to be the Organizer" }, 
+            { prompt: "Select a User (Optional)" }, 
             { class: "form-select" } %>
-            
-        <div class="form-text">
-           The selected user will see this event in their dashboard and can view the registration list.
+        <div class="form-text text-muted">
+           This user will be able to manage attendees for this event.
         </div>
       </div>
-      <%# ------------------------------------- %>
+      <%# -------------------------------------- %>
 
       <div class="row mb-4">
         <div class="col-md-6">
@@ -77,8 +74,8 @@
       </div>
 
       <div class="d-flex gap-2">
-        <%= f.submit "Save Event", class: "btn btn-primary" %>
-        <%= link_to "Cancel", admin_events_path, class: "btn btn-outline-secondary" %>
+        <%= f.submit "Save Event", class: "btn btn-primary px-4" %>
+        <%= link_to "Cancel", admin_events_path, class: "btn btn-outline-secondary px-4" %>
       </div>
 
     <% end %>

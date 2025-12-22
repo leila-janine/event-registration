@@ -1,93 +1,80 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
   <h1>Manage All Registrations</h1>
   <div class="d-flex gap-2">
-    <%= link_to "Add Registration", new_admin_registration_path, class: "btn btn-primary" %>
-    
-    <%= link_to "Export CSV", export_admin_registrations_path(format: :csv, search: params[:search], event_id: params[:event_id]), 
-        class: "btn btn-success" %>
     <%= link_to "Back to Dashboard", admin_dashboard_path, class: "btn btn-outline-secondary" %>
   </div>
 </div>
 
-<div class="card mb-4">
-  <div class="card-body">
+<%# Search Box %>
+<div class="card mb-4 shadow-sm">
+  <div class="card-body p-4">
     <%= form_with url: admin_registrations_path, method: :get, local: true, class: "row g-3" do |f| %>
       <div class="col-md-4">
-        <%= f.text_field :search, placeholder: "Search by name or email", 
-            value: params[:search], class: "form-control" %>
+        <%= f.text_field :search, placeholder: "Search by name or email", value: params[:search], class: "form-control" %>
       </div>
-      <div class="col-md-4">
-        <%= f.collection_select :event_id, Event.order(:name), :id, :name,
-            { prompt: "All Events", selected: params[:event_id] }, 
-            { class: "form-select" } %>
+      <div class="col-md-3">
+        <%= f.select :event_id, options_from_collection_for_select(Event.all, :id, :name, params[:event_id]), { prompt: "All Events" }, { class: "form-select" } %>
       </div>
       <div class="col-auto">
         <%= f.submit "Search", class: "btn btn-primary" %>
-      </div>
-      <div class="col-auto">
         <%= link_to "Clear", admin_registrations_path, class: "btn btn-outline-secondary" %>
       </div>
     <% end %>
   </div>
 </div>
 
-<%= form_with url: destroy_multiple_admin_registrations_path, method: :delete, id: "bulk-delete-form" do |form| %>
-
-<div class="card">
-  <div class="card-header d-flex justify-content-between align-items-center">
+<%# Registrations Table %>
+<div class="card shadow-sm">
+  <div class="card-header d-flex justify-content-between align-items-center bg-light px-4 py-3">
     <h5 class="mb-0">All Registrations (<%= @registrations.count %>)</h5>
-    
-    <%= form.submit "Delete Selected", class: "btn btn-sm btn-danger", 
-        data: { turbo_confirm: "Are you sure you want to delete the selected items?" } %>
+    <button type="button" class="btn btn-sm btn-danger">Delete Selected</button>
   </div>
-  
-  <div class="card-body">
-    <% if @registrations.any? %>
-      <div class="table-responsive">
-        <table class="table table-hover align-middle">
-          <thead>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th class="ps-4" style="width: 50px;"><input type="checkbox" class="form-check-input"></th>
+            <th>Name</th>
+            <th class="text-center">Email</th>
+            <th class="text-center">Event</th>
+            <th class="text-center">Registered On</th>
+            <th class="text-end pe-4">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @registrations.each do |registration| %>
             <tr>
-              <th style="width: 50px;">
-                <input type="checkbox" id="select-all" class="form-check-input">
-              </th>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Event</th>
-              <th>Registered On</th>
-              <th class="text-end" style="min-width: 180px;">Actions</th>
+              <td class="ps-4"><input type="checkbox" class="form-check-input"></td>
+              
+              <%# Name Column %>
+              <td class="fw-bold">
+                 <%= registration.user ? registration.user.full_name : "Guest" %>
+              </td>
+
+              <%# Centered Email %>
+              <td class="text-center">
+                 <%= registration.user ? registration.user.email : "N/A" %>
+              </td>
+
+              <%# Centered Event Link %>
+              <td class="text-center">
+                 <%= link_to registration.event.name, event_path(registration.event), class: "text-decoration-none text-primary" %>
+              </td>
+
+              <%# Centered Date %>
+              <td class="text-center">
+                 <%= registration.created_at.strftime("%b %d, %Y") %>
+              </td>
+
+              <%# Right Aligned Actions %>
+              <td class="text-end pe-4">
+                <%= button_to "Delete", admin_registration_path(registration), method: :delete, class: "btn btn-sm btn-outline-danger", data: { turbo_confirm: "Are you sure?" } %>
+              </td>
             </tr>
-          </thead>
-          <tbody>
-            <% @registrations.each do |registration| %>
-              <tr>
-                <td>
-                  <%= check_box_tag "registration_ids[]", registration.id, false, class: "form-check-input registration-checkbox" %>
-                </td>
-                <td><%= registration.full_name %></td>
-                <td><%= registration.email %></td>
-                <td><%= link_to registration.event.name, event_path(registration.event) %></td>
-                <td><%= registration.created_at.strftime('%b %d, %Y') %></td>
-                <td class="text-end">
-                  <div class="d-flex gap-2 justify-content-end">
-                    <%= link_to "Edit", edit_event_registration_path(registration.event, registration),
-                        class: "btn btn-sm btn-outline-primary" %>
-                  </div>
-                </td>
-              </tr>
-            <% end %>
-          </tbody>
-        </table>
-      </div>
-    <% else %>
-      <p class="text-muted mb-0">No registrations found.</p>
-    <% end %>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
   </div>
 </div>
-
-<% end %> 
-<script>
-  document.getElementById('select-all').addEventListener('change', function(e) {
-    const checkboxes = document.querySelectorAll('.registration-checkbox');
-    checkboxes.forEach(checkbox => checkbox.checked = e.target.checked);
-  });
-</script>
