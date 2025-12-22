@@ -1,16 +1,21 @@
 class RegistrationsController < ApplicationController
   before_action :set_event
-  before_action :set_registration, only: [ :edit, :update, :destroy ]
-  before_action :authorize_registration, only: [ :edit, :update, :destroy ]
+  before_action :set_registration, only: [:edit, :update, :destroy]
+  before_action :authorize_registration, only: [:edit, :update, :destroy]
 
   def create
     @registration = @event.registrations.build(registration_params)
 
+    # Logic: If a logged-in user registers THEMSELVES, link their account.
+    # If an Admin/Organizer adds a "Guest" (different email), do NOT link the admin's account.
+    if user_signed_in? && @registration.email == current_user.email
+      @registration.user = current_user
+    end
+
     if @registration.save
-      redirect_to @event, notice: "Registration was successfully created."
+      redirect_to @event, notice: "Registration was successfully added."
     else
-      @registrations = @event.registrations.order(:created_at)
-      render "events/show", status: :unprocessable_entity
+      redirect_to @event, alert: "Failed to add registration: #{@registration.errors.full_messages.join(', ')}"
     end
   end
 
@@ -19,7 +24,7 @@ class RegistrationsController < ApplicationController
 
   def update
     if @registration.update(registration_params)
-      redirect_to @event, notice: "Registration was successfully updated."
+      redirect_to @event, notice: "Registration updated."
     else
       render :edit, status: :unprocessable_entity
     end
@@ -27,7 +32,7 @@ class RegistrationsController < ApplicationController
 
   def destroy
     @registration.destroy
-    redirect_to @event, notice: "Registration was successfully deleted."
+    redirect_to @event, notice: "Registration removed."
   end
 
   private
@@ -40,8 +45,10 @@ class RegistrationsController < ApplicationController
     @registration = @event.registrations.find(params[:id])
   end
 
+  # --- PERMISSIONS CHECK ---
   def authorize_registration
-    unless current_user.admin? || @event.user == current_user
+    # Allowed if: User is Admin OR User is the Creator OR User is the Organizer
+    unless current_user.admin? || @event.user == current_user || @event.organizer == current_user
       redirect_to @event, alert: "You are not authorized to perform this action."
     end
   end
