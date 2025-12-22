@@ -1,5 +1,9 @@
 class Registration < ApplicationRecord
   belongs_to :event
+  
+  # --- FIX: Add this line to link the registration to a User account ---
+  belongs_to :user, optional: true
+  # ---------------------------------------------------------------------
 
   validates :first_name, presence: true, length: { minimum: 2, maximum: 50 }
   validates :last_name, presence: true, length: { minimum: 2, maximum: 50 }
