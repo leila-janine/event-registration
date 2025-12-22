@@ -63,8 +63,8 @@ module Admin
     end
 
     def event_params
-      # CRITICAL: Added :organizer_id to permitted params
-      params.require(:event).permit(:name, :description, :date, :start_time, :end_time, :location, :room_id, :capacity, :organizer_id)
+      # CHANGE :location to :venue
+      params.require(:event).permit(:name, :description, :date, :start_time, :end_time, :venue, :room_id, :capacity, :organizer_id)
     end
   end
 end

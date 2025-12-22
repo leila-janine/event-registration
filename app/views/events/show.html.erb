@@ -1,165 +1,3 @@
-<div class="row">
-  <div class="col-md-8">
-    <div class="card mb-4">
-      <div class="card-header d-flex justify-content-between align-items-center">
-        <h3 class="mb-0"><%= @event.name %></h3>
-        <% if current_user.admin? || @event.user == current_user %>
-          <div class="d-flex gap-2">
-            <%= link_to "Edit", edit_event_path(@event), class: "btn btn-sm btn-outline-primary" %>
-            <%= button_to "Delete", event_path(@event), method: :delete, 
-                data: { turbo_confirm: "Are you sure you want to delete this event?" }, 
-                class: "btn btn-sm btn-outline-danger" %>
-          </div>
-        <% end %>
-      </div>
-      <div class="card-body">
-        <div class="row mb-3">
-          <div class="col-md-6">
-            <p><strong>Date:</strong> <%= @event.date.strftime('%B %d, %Y') %></p>
-<p>
-  <strong>Time:</strong> 
-  <%= @event.start_time.strftime('%I:%M %p') %> - <%= @event.end_time.strftime('%I:%M %p') %>
-</p>
-          </div>
-          <div class="col-md-6">
-            <p><strong>Room:</strong> <%= @event.room.name %></p>
-            <p><strong>Room Capacity:</strong> <%= @event.room.capacity %></p>
-            <p><strong>Event Capacity:</strong> <%= @event.capacity %></p>
-            <p><strong>Available Slots:</strong> 
-              <span class="badge <%= @event.full? ? 'bg-danger' : 'bg-success' %>">
-                <%= @event.available_slots %>
-              </span>
-            </p>
-          </div>
-        </div>
-
-        <% if @event.description.present? %>
-          <div class="mb-3">
-            <p><strong>Description:</strong></p>
-            <p><%= simple_format(@event.description) %></p>
-          </div>
-        <% end %>
-
-        <p class="text-muted mb-0">
-          <small>Created by <%= @event.user.full_name %> on <%= @event.created_at.strftime('%B %d, %Y') %></small>
-        </p>
-      </div>
-    </div>
-
-    <%= link_to "Back to Events", events_path, class: "btn btn-outline-secondary" %>
-  </div>
-
-  <div class="col-md-4">
-    <% unless @event.full? %>
-      <div class="card mb-4">
-        <div class="card-header">
-          <h5 class="mb-0">Register for Event</h5>
-        </div>
-        <div class="card-body">
-          <%= form_with(model: [@event, @registration], local: true) do |f| %>
-            <% if @registration.errors.any? %>
-              <div class="alert alert-danger">
-                <h6>Please correct the following:</h6>
-                <% @registration.errors.full_messages.each do |message| %>
-                  <div><small><%= message %></small></div>
-                <% end %>
-              </div>
-            <% end %>
-
-            <div class="mb-3">
-              <%= f.label :first_name, class: "form-label" %>
-              <%= f.text_field :first_name, class: "form-control form-control-sm" %>
-            </div>
-
-            <div class="mb-3">
-              <%= f.label :last_name, class: "form-label" %>
-              <%= f.text_field :last_name, class: "form-control form-control-sm" %>
-            </div>
-
-            <div class="mb-3">
-              <%= f.label :email, class: "form-label" %>
-              <%= f.email_field :email, class: "form-control form-control-sm" %>
-            </div>
-
-            <div class="mb-3">
-              <%= f.label :phone_number, class: "form-label" %>
-              <%= f.text_field :phone_number, class: "form-control form-control-sm", 
-                  placeholder: "10-15 digits" %>
-            </div>
-
-            <div class="mb-3">
-              <%= f.label :age, class: "form-label" %>
-              <%= f.number_field :age, class: "form-control form-control-sm", min: 1 %>
-            </div>
-
-            <%= f.submit "Register", class: "btn btn-primary w-100" %>
-          <% end %>
-        </div>
-      </div>
-    <% else %>
-      <div class="alert alert-warning">
-        <strong>Event Full</strong>
-        <p class="mb-0">This event has reached maximum capacity.</p>
-      </div>
-    <% end %>
-  </div>
-</div>
-
-<div class="row mt-4">
-  <div class="col-12">
-    <div class="card">
-      <div class="card-header">
-        <h5 class="mb-0">Registrations (<%= @registrations.count %>)</h5>
-      </div>
-      <div class="card-body">
-        <% if @registrations.any? %>
-          <div class="table-responsive">
-            <table class="table table-hover align-middle">
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Email</th>
-                  <th>Phone</th>
-                  <th>Age</th>
-                  <th>Registered On</th>
-                  <% if current_user.admin? || @event.user == current_user %>
-                    <th class="text-end">Actions</th>
-                  <% end %>
-                </tr>
-              </thead>
-              <tbody>
-                <% @registrations.each do |registration| %>
-                  <tr>
-                    <td><%= registration.full_name %></td>
-                    <td><%= registration.email %></td>
-                    <td><%= registration.phone_number %></td>
-                    <td><%= registration.age %></td>
-                    <td><%= registration.created_at.strftime('%B %d, %Y') %></td>
-                    <% if current_user.admin? || @event.user == current_user %>
-                      <td class="text-end">
-                        <div class="d-flex gap-2 justify-content-end">
-                          <%= link_to "Edit", edit_event_registration_path(@event, registration), 
-                              class: "btn btn-sm btn-outline-primary" %>
-                          <%= button_to "Delete", event_registration_path(@event, registration), 
-                              method: :delete,
-                              data: { turbo_confirm: "Are you sure?" },
-                              class: "btn btn-sm btn-outline-danger" %>
-                        </div>
-                      </td>
-                    <% end %>
-                  </tr>
-                <% end %>
-              </tbody>
-            </table>
-          </div>
-        <% else %>
-          <p class="text-muted mb-0">No registrations yet.</p>
-        <% end %>
-      </div>
-    </div>
-  </div>
-</div>
-
 <div class="container mt-4">
   <h1><%= @event.name %></h1>
   <p class="lead"><%= @event.description %></p>
@@ -167,8 +5,9 @@
   <div class="row mb-4">
     <div class="col-md-6">
        <strong>Date:</strong> <%= @event.date.strftime("%B %d, %Y") %><br>
-       <strong>Time:</strong> <%= @event.start_time.strftime("%I:%M %p") %><br>
-       <strong>Location:</strong> <%= @event.location %><br>
+       <strong>Time:</strong> <%= @event.start_time.strftime("%I:%M %p") %> - <%= @event.end_time.strftime("%I:%M %p") %><br>
+       <%# --- FIX: Changed .location to .venue --- %>
+       <strong>Location:</strong> <%= @event.venue %><br>
        <strong>Room:</strong> <%= @event.room.name %>
     </div>
   </div>
@@ -204,5 +43,4 @@
       </div>
     </div>
   <% end %>
-  <%# ------------------------------ %>
 </div>

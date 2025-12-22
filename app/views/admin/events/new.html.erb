@@ -1,63 +1,86 @@
-<h1>Create New Event</h1>
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Create New Event</h1>
+</div>
 
-<div class="card shadow-sm p-4">
-  <%= form_with model: [:admin, @event], local: true do |f| %>
-    
-    <% if @event.errors.any? %>
-      <div class="alert alert-danger">
-        <h4>Errors prohibited this event from being saved:</h4>
-        <ul>
-          <% @event.errors.full_messages.each do |msg| %>
-            <li><%= msg %></li>
-          <% end %>
-        </ul>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <%= form_with model: [:admin, @event], local: true do |f| %>
+
+      <%# --- ERROR MESSAGES --- %>
+      <% if @event.errors.any? %>
+        <div class="alert alert-danger">
+          <h4>Errors prohibited this event from being saved:</h4>
+          <ul>
+            <% @event.errors.full_messages.each do |msg| %>
+              <li><%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <%# --- STANDARD FIELDS --- %>
+      <div class="mb-3">
+        <%= f.label :name, class: "form-label fw-bold" %>
+        <%= f.text_field :name, class: "form-control", placeholder: "Enter event name" %>
       </div>
-    <% end %>
 
-    <div class="mb-3">
-      <%= f.label :name, class: "form-label fw-bold" %>
-      <%= f.text_field :name, class: "form-control" %>
-    </div>
+      <div class="mb-3">
+        <%= f.label :description, class: "form-label fw-bold" %>
+        <%= f.text_area :description, class: "form-control", rows: 3, placeholder: "Enter event description" %>
+      </div>
 
-    <div class="row">
-      <div class="col-md-6 mb-3">
+      <div class="mb-3">
         <%= f.label :date, class: "form-label fw-bold" %>
         <%= f.date_field :date, class: "form-control" %>
       </div>
-      <div class="col-md-3 mb-3">
-        <%= f.label :start_time, class: "form-label fw-bold" %>
-        <%= f.time_field :start_time, class: "form-control" %>
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <%= f.label :start_time, class: "form-label fw-bold" %>
+          <%= f.time_field :start_time, class: "form-control" %>
+        </div>
+        <div class="col-md-6">
+          <%= f.label :end_time, class: "form-label fw-bold" %>
+          <%= f.time_field :end_time, class: "form-control" %>
+        </div>
       </div>
-      <div class="col-md-3 mb-3">
-        <%= f.label :end_time, class: "form-label fw-bold" %>
-        <%= f.time_field :end_time, class: "form-control" %>
+
+      <div class="mb-3">
+        <%= f.label :location, class: "form-label fw-bold" %>
+        <%= f.text_field :location, class: "form-control", placeholder: "Enter event location" %>
       </div>
-    </div>
 
-    <div class="mb-3">
-      <%= f.label :room_id, "Select Room", class: "form-label fw-bold" %>
-      <%= f.collection_select :room_id, @rooms, :id, :name, { prompt: "Choose a Room" }, { class: "form-select" } %>
-    </div>
+      <%# --- NEW SECTION: ASSIGN ORGANIZER --- %>
+      <div class="mb-3 p-3 bg-light border rounded">
+        <%= f.label :organizer_id, "Assign Organizer (User Account)", class: "form-label fw-bold text-primary" %>
+        
+        <%# This Dropdown: Displays Email, Saves ID %>
+        <%= f.collection_select :organizer_id, @users, :id, :email, 
+            { prompt: "Select a User to be the Organizer" }, 
+            { class: "form-select" } %>
+            
+        <div class="form-text">
+           The selected user will see this event in their dashboard and can view the registration list.
+        </div>
+      </div>
+      <%# ------------------------------------- %>
 
-    <%# --- NEW: ORGANIZER DROPDOWN --- %>
-    <div class="mb-3 p-3 bg-light rounded border">
-      <%= f.label :organizer_id, "Assign Organizer (Optional)", class: "form-label fw-bold text-primary" %>
-      <%= f.collection_select :organizer_id, @users, :id, :full_name, 
-          { prompt: "Select a User to Organize" }, 
-          { class: "form-select" } %>
-      <div class="form-text">This user will be able to manage attendees for this event.</div>
-    </div>
-    <%# -------------------------------- %>
+      <div class="row mb-4">
+        <div class="col-md-6">
+          <%= f.label :room_id, "Room", class: "form-label fw-bold" %>
+          <%= f.collection_select :room_id, @rooms, :id, :name, { prompt: "Select a room" }, { class: "form-select" } %>
+        </div>
+        <div class="col-md-6">
+          <%= f.label :capacity, class: "form-label fw-bold" %>
+          <%= f.number_field :capacity, class: "form-control", placeholder: "Max attendees" %>
+        </div>
+      </div>
 
-    <div class="mb-3">
-      <%= f.label :capacity, class: "form-label fw-bold" %>
-      <%= f.number_field :capacity, class: "form-control" %>
-    </div>
+      <div class="d-flex gap-2">
+        <%= f.submit "Save Event", class: "btn btn-primary" %>
+        <%= link_to "Cancel", admin_events_path, class: "btn btn-outline-secondary" %>
+      </div>
 
-    <div class="mt-4">
-      <%= f.submit "Create Event", class: "btn btn-primary" %>
-      <%= link_to "Cancel", admin_events_path, class: "btn btn-secondary" %>
-    </div>
-
-  <% end %>
+    <% end %>
+  </div>
 </div>
