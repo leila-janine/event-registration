@@ -57,7 +57,7 @@ Rails.application.configure do
   
   config.action_mailer.smtp_settings = {
     address:              'smtp.gmail.com',
-    port:                 465,                 # Secure port
+    port:                 587,                 # Secure port
     domain:               'gmail.com',
     user_name:            'tjtevents9@gmail.com',
     password:             ENV['GMAIL_APP_PASSWORD'],
