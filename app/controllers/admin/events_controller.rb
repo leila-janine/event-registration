@@ -1,7 +1,7 @@
 module Admin
   class EventsController < ApplicationController
     before_action :require_admin
-    before_action :set_event, only: [:edit, :update, :destroy]
+    before_action :set_event, only: [ :edit, :update, :destroy ]
 
     def index
       # Join tables to avoid "N+1" queries (makes page load faster)
@@ -16,7 +16,7 @@ module Admin
 
     def create
       @event = current_user.events.build(event_params)
-      
+
       if @event.save
         redirect_to admin_events_path, notice: "Event created successfully."
       else
@@ -45,7 +45,7 @@ module Admin
       @event.destroy
       redirect_to admin_events_path, notice: "Event deleted."
     end
-    
+
     # NEW: Bulk Delete Action (Keep your existing one)
     def destroy_multiple
       if params[:event_ids].present?

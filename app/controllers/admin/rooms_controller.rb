@@ -2,7 +2,7 @@ module Admin
   class RoomsController < ApplicationController
     before_action :require_admin
     # ADDED: Find the room before destroying it
-    before_action :set_room, only: [:destroy]
+    before_action :set_room, only: [ :destroy ]
 
     def index
       @rooms = Room.all.order(:name)

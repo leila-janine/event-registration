@@ -32,7 +32,7 @@ module Admin
       end
 
       @upcoming_count = upcoming_list.count
-      
+
       @recent_events = Event.order(created_at: :desc).limit(5)
       @recent_registrations = Registration.order(created_at: :desc).limit(5)
     end

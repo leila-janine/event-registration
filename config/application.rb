@@ -15,11 +15,11 @@ module EventRegistration
     #
     # These settings can be overridden in specific environments using the files
     # in config/environments, which are processed later.
-    
+
     # --- TIME ZONE SETTING ---
     config.time_zone = "Asia/Manila"
     # -------------------------
 
-    config.autoload_lib(ignore: %w(assets tasks))
+    config.autoload_lib(ignore: %w[assets tasks])
   end
 end
