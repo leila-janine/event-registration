@@ -62,7 +62,8 @@ Rails.application.configure do
     user_name:            'tjtevents9@gmail.com',
     password:             ENV['GMAIL_APP_PASSWORD'],
     authentication:       'plain',
-    tls:                  true,                # Forces SSL connection
+    enable_starttls_auto: true
+    # tls:                  true,                # Forces SSL connection
   }
 
   # ==========================================================================
